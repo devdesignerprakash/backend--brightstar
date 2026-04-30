@@ -15,10 +15,8 @@ import noticeRoutes from './notice/notice.route.js';
 import cors from 'cors'
 import downloadRoute from './downloads/download.route.js';
 import downloadTable from './downloads/download.model.js';
-
-const app = express();
-
-// ✅ Middlewares
+const app = express()
+//Middlewares
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
@@ -31,10 +29,6 @@ app.use('/api/notices',noticeRoutes)
 app.use('/api/downloads',downloadRoute)
 
 
-// ✅ Global error handler — always last
-app.use(errorHandler);
-
-// ✅ Seed admin if not exists
 const initAdmin = async () => {
  
 
