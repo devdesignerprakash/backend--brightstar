@@ -1,5 +1,6 @@
 
 import { ApiError } from '../utils/apiError.js';
+import { ApiReponse } from '../utils/apiResponse.js';
 import { db } from '../utils/constants.js';
 class TeacherServices {
   static createTeacher(data) {
@@ -25,10 +26,7 @@ class TeacherServices {
           if (err) {
             reject(err);
           } else {
-            resolve({
-              message: "Teacher created successfully",
-              id: this.lastID
-            });
+            resolve(new ApiReponse(this.lastID,201,"teacher created successfully"));
           }
 
         });

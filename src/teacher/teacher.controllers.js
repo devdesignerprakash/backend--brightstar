@@ -1,4 +1,5 @@
 import cloudinary from "../config/cloudinaryConfig.js";
+import { ApiReponse } from "../utils/apiResponse.js";
 import TeacherServices from "./teacher.services.js";
 
 class TeacherControllers {
@@ -14,10 +15,7 @@ class TeacherControllers {
           req.body.imageUrl = null;
       }
       const newTeacher = await TeacherServices.createTeacher(req.body);
-      res.status(201).json({
-        message: "teacher created successfully",
-        newTeacher,
-      });
+      res.status(201).json(newTeacher)
     } catch (err) {
       next(err);
     }
