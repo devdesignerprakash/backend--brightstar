@@ -22,7 +22,8 @@ class AuthControllers {
                 secure:EnvConfigurations.NODE_ENV === 'production',  // true in production, false in dev
                 path: "/"
             })
-            res.status(200).json({ message: 'user logged in successfully', user })
+            const {password,...safeUser}=user
+            res.status(200).json({ message: 'user logged in successfully', safeUser })
         } catch (error) {
             res.status(error.statusCode||500).json(error.message)
         }

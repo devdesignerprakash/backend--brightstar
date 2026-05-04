@@ -4,6 +4,9 @@ import bcrypt from "bcryptjs"
 import { db } from "../utils/constants.js"
 class AuthServices {
   static login = async (data) => {
+  if(!data||!data?.email||!data?.password){
+    throw new Error("all fields are required")
+  }
     const existUser = await new Promise((resolve, reject) => {
       db.get(
         `SELECT * FROM users WHERE email = ?`,
@@ -15,7 +18,7 @@ class AuthServices {
       )
     })
 
-    if (existUser<=0) {
+    if (!existUser) {
       const error = new Error("User does not exist")
       error.statusCode = 404
       throw error

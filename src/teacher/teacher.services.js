@@ -3,11 +3,14 @@ import { ApiError } from '../utils/apiError.js';
 import { db } from '../utils/constants.js';
 class TeacherServices {
   static createTeacher(data) {
+    
     return new Promise((resolve, reject) => {
       const { fullName, email, address, qualification = null, imageUrl = null, phoneNumber } = data
-      if (!fullName || !email || !address) {
-        return reject({ message: "all fields are required" })
+    if (!fullName || !email || !address) {
+        return reject( new ApiError(400,"All fields are required"));
       }
+      
+      
       const sql = `INSERT INTO teachers (fullName,email,address, qualification, imageUrl,phoneNumber) values (?,?,?,?,?,?)`
       const checkSql = `SELECT * FROM teachers WHERE email = ?`;
       db.get(checkSql, [email], (err, row) => {
@@ -16,7 +19,7 @@ class TeacherServices {
         }
 
         if (row) {
-          return reject(new ApiError(401, "Teacher Already Exist with this email"));
+          return reject(new ApiError(409, "Teacher Already Exist with this email"));
         }
         db.run(sql, [fullName, email, address, qualification, imageUrl, phoneNumber], function (err) {
           if (err) {

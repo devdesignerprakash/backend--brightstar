@@ -20,7 +20,10 @@ const app = express()
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
-app.use(cors())
+app.use(cors({
+  origin:'http://localhost:5173',
+  credentials:true
+}))
 
 // ✅ Routes
 app.use('/api/auth',authRoutes)
@@ -29,9 +32,9 @@ app.use('/api/notices',noticeRoutes)
 app.use('/api/downloads',downloadRoute)
 
 
+app.use(errorHandler)
 const initAdmin = async () => {
- 
-
+  
   const checkSql = `SELECT * FROM users WHERE email = ?`;
 
   db.get(checkSql, [EnvConfigurations.USER], async (err, row) => {
@@ -46,7 +49,8 @@ const initAdmin = async () => {
     }
 
     try {
-      const hashedPassword = bcrypt.hash(EnvConfigurations.PASSWORD, 10);
+     
+      const hashedPassword = await bcrypt.hash(EnvConfigurations.PASSWORD.trim(), 10);
 
       const insertSql = `INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)`;
 
